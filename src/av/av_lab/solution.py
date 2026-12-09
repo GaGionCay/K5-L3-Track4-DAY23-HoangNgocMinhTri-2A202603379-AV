@@ -308,6 +308,17 @@ def oru_reupdate(x_last, P_last, z_last, z_new, gap, dt, sigma_a, R, H=H_POS):
         ``(x, P)`` sau bước cuối.
     """
     # >>> BONUS
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("BONUS (không bắt buộc)")
+    gap = int(gap)
+    x = np.asarray(x_last, dtype=float).copy()
+    P = np.asarray(P_last, dtype=float).copy()
+    if gap <= 0:
+        return x, P
+
+    z0 = np.asarray(z_last, dtype=float)
+    z1 = np.asarray(z_new, dtype=float)
+    for i in range(1, gap + 1):
+        z_i = z0 + (z1 - z0) * (i / gap)
+        x, P = kf_predict(x, P, dt, sigma_a)
+        x, P, _ = kf_update(x, P, z_i, R, H=H)
+    return x, P
     # <<< BONUS
