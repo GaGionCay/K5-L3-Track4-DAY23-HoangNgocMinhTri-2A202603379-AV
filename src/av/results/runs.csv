@@ -7,3 +7,7 @@ time,command,solution_sha,outcome
 2026-12-09T12:11:32+07:00,C,6f1e181481b1,ok; lần 1; chọn n_init 1 · max_age 10
 2026-12-09T12:11:40+07:00,diagnose tuning,6f1e181481b1,ok; cấu hình C
 2026-12-09T12:11:44+07:00,view tuning0,6f1e181481b1,ok
+2026-12-09T12:13:47+07:00,predict D,6f1e181481b1,ok
+2026-12-09T12:14:27+07:00,D,6f1e181481b1,ok; tuning; thu-1
+2026-12-09T12:15:33+07:00,D,6f1e181481b1,ok; tuning; thu-2
+2026-12-09T12:15:55+07:00,D --final,6f1e181481b1,ok; thu-2
