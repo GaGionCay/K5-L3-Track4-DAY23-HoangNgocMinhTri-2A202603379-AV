@@ -272,8 +272,22 @@ def nis_check(nis, dof=2):
         còn lại ``"consistent"``. Mảng rỗng: ``mean`` = nan, ``verdict`` = ``"no data"``.
     """
     # >>> TODO 7
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("TODO 7")
+    arr = np.asarray(nis, dtype=float)
+    if arr.size == 0:
+        return {"mean": float("nan"), "frac_in_95": float("nan"), "verdict": "no data"}
+
+    lo, hi = CHI2_95[dof]
+    mean = float(np.mean(arr))
+    frac_in_95 = float(np.mean((arr >= lo) & (arr <= hi)))
+
+    if mean > 1.2 * dof:
+        verdict = "overconfident"
+    elif mean < 0.8 * dof:
+        verdict = "underconfident"
+    else:
+        verdict = "consistent"
+
+    return {"mean": mean, "frac_in_95": frac_in_95, "verdict": verdict}
     # <<< TODO 7
 
 
